@@ -882,20 +882,21 @@
   </style>
 
 <style id="paras-hero">
-  html,body{height:100%}body{background:#f4f1ea;margin:0;overflow:hidden}
-  .pnav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1.4rem;background:#fff;border-radius:1.4rem 1.4rem 0 0;max-width:1500px;margin:8px auto 0}
-  .pnav .brand{display:flex;align-items:center;gap:.55rem;font-family:Georgia,serif;letter-spacing:.14em;font-weight:700;color:#3a2a08}
+  html,body{height:100%}body{background:#efe7da;margin:0;overflow:hidden}
+  .pnav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1.4rem;background:#faf3e6;border-radius:1.4rem 1.4rem 0 0;max-width:1500px;margin:8px auto 0}
+  .pnav .brand{display:flex;align-items:center;gap:.55rem;font-family:Georgia,serif;letter-spacing:.14em;font-weight:700;color:#2e2013}
   .pnav .brand img{width:30px;height:30px}
-  .pnav nav{display:flex;gap:2rem;font-size:.82rem;color:#444}
-  .pnav .cta{background:#161006;color:#f5c518;padding:.55rem 1.1rem;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none}
+  .pnav nav{display:flex;gap:2rem;font-size:.82rem;color:#5c4a33}
+  .pnav .cta{background:#241708;color:#e9c46a;padding:.55rem 1.1rem;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none}
   @media(max-width:820px){.pnav nav{display:none}}
   #templates{max-width:1500px;margin:0 auto;height:calc(100dvh - 54px);display:flex;flex-direction:column;padding:0!important;border-radius:0 0 1.4rem 1.4rem;overflow:hidden;position:relative;
     background:
-      radial-gradient(90% 120% at 78% 0%, #fdf6df 0%, rgba(253,246,223,0) 55%),
-      linear-gradient(105deg,#a87408 0%,#c9930f 34%,#e3b83c 58%,#f3df9e 82%,#faf0d2 100%)}
+      radial-gradient(85% 115% at 82% 0%, rgba(250,240,214,.5) 0%, rgba(250,240,214,0) 52%),
+      radial-gradient(70% 90% at 12% 108%, rgba(201,162,80,.34) 0%, rgba(201,162,80,0) 55%),
+      linear-gradient(108deg,#1d1208 0%,#33200f 38%,#4d3418 66%,#7a5a28 88%,#a8834a 100%)}
   /* halftone dots (Sybiosme-style): denser/brighter toward the light, top-right */
   #templates::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-    background-image:radial-gradient(circle,rgba(255,252,235,.85) .9px,transparent 1.4px);
+    background-image:radial-gradient(circle,rgba(246,227,184,.8) .9px,transparent 1.4px);
     background-size:7px 7px;
     -webkit-mask-image:radial-gradient(75% 90% at 72% 18%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
             mask-image:radial-gradient(75% 90% at 72% 18%,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%)}
@@ -907,20 +908,22 @@
   /* faint necklace line-art, right — vague presence only */
   .necklace{position:absolute;z-index:1;right:-70px;top:-40px;width:min(560px,58vw);opacity:.5;pointer-events:none}
   .templates-stage{position:relative;z-index:2;margin-top:.4rem!important}
-  .templates-canvas{aspect-ratio:auto!important;height:min(40dvh,330px)!important}
-  @media(max-width:639px){.templates-canvas{height:min(34dvh,300px)!important}.spec{left:60%;height:170px}.spec-arc{width:320px;height:320px}}
-  .templates-meta{margin-top:.2rem!important;align-items:flex-end!important;padding-right:2rem}
-  #tpl-title{color:#fff;font-weight:600;text-shadow:0 1px 8px rgba(120,80,0,.45)}
-  .templates-tag{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:rgba(120,80,0,.18)}
-  .hero-text{position:relative;z-index:2;padding:.5rem 2.6rem 1rem;margin-top:auto;max-width:640px;color:#fff}
-  .hero-text .badge{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:.3rem .8rem;border-radius:999px;font-size:.72rem;letter-spacing:.04em}
-  .hero-text h1{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.02;font-weight:500;margin:.55rem 0 .45rem;letter-spacing:-.01em}
-  .hero-text h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400}
-  .hero-text p{font-size:.86rem;line-height:1.4;color:rgba(255,255,255,.92);max-width:430px}
+  .templates-canvas{aspect-ratio:auto!important;height:min(36dvh,300px)!important}
+  @media(max-width:639px){.templates-canvas{height:min(44dvh,380px)!important}.spec{left:60%;height:170px}.spec-arc{width:320px;height:320px}}
+  .templates-meta{margin-top:.2rem!important;align-items:flex-end!important;padding-right:2rem;padding-bottom:.35rem}
+  #tpl-title{color:#faf3e6;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+  .templates-tag{color:#f3e5c8!important;border-color:rgba(233,196,106,.5)!important;background:rgba(29,18,8,.35)}
+  .hero-text{position:relative;z-index:2;padding:.5rem 2.6rem 1.1rem;margin-top:auto;max-width:900px;color:#faf3e6}
+  .hero-text .badge{display:inline-block;background:rgba(233,196,106,.14);border:1px solid rgba(233,196,106,.45);color:#f3e5c8;padding:.3rem .8rem;border-radius:999px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+  .hero-text h1{font-size:clamp(2.1rem,5.2vw,4.3rem);line-height:.98;font-weight:650;margin:.6rem 0 .5rem;letter-spacing:-.035em;color:#faf3e6}
+  .hero-text h1 .pill{display:inline-block;background:linear-gradient(100deg,#e9c46a,#c9a250);color:#241708;border-radius:999px;padding:.02em .34em .09em;line-height:.92;vertical-align:baseline;box-shadow:0 10px 34px rgba(201,162,80,.35)}
+  .hero-text h1 .accent{color:#e0a83e}
+  .hero-text h1 em{font-style:normal}
+  .hero-text p{font-size:.9rem;line-height:1.45;color:rgba(250,243,230,.82);max-width:470px}
   .hero-text .btns{display:flex;gap:.7rem;margin-top:.8rem;flex-wrap:wrap}
-  .hero-text .b1{background:#7a5200;color:#fff;padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:600}
-  .hero-text .b2{background:rgba(255,255,255,.28);color:#fff;padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;font-size:.85rem;border:1px solid rgba(255,255,255,.4)}
-  @media(max-width:639px){.hero-text{padding:.4rem 1.3rem .9rem}.hero-text h1{font-size:1.65rem}.templates-meta{padding-right:1.2rem}.templates-tags{display:none!important}.spec{opacity:.55}}
+  .hero-text .b1{background:#e9c46a;color:#241708;padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:600}
+  .hero-text .b2{background:rgba(250,243,230,.08);color:#faf3e6;padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;font-size:.85rem;border:1px solid rgba(250,243,230,.4)}
+  @media(max-width:639px){.hero-text{padding:.4rem 1.3rem .9rem}.hero-text h1{font-size:2.05rem;line-height:1.02}.templates-meta{padding-right:1.2rem}.templates-tags{display:none!important}.spec{opacity:.55}}
   #modal-tpl-price,#modal-tpl-compare{display:none}
 </style>
 </head>
@@ -932,7 +935,7 @@
 </header>
 <section id="templates" class="templates-section">
   <div class="spec-arc" aria-hidden="true"></div><div class="spec" aria-hidden="true"></div>
-  <svg class="necklace" viewBox="0 0 500 500" fill="none" stroke="#9a6d14" stroke-width="1.6" aria-hidden="true">
+  <svg class="necklace" viewBox="0 0 500 500" fill="none" stroke="#d9b877" stroke-width="1.6" aria-hidden="true">
 <circle cx="500" cy="0" r="180" stroke-dasharray="0.1 9" stroke-linecap="round" stroke-width="5"/>
 <circle cx="500" cy="0" r="225" stroke-dasharray="0.1 11" stroke-linecap="round" stroke-width="6"/>
 <circle cx="500" cy="0" r="272"/>
@@ -950,7 +953,7 @@
     
   <div class="hero-text">
     <span class="badge">✦ 1 Gram Gold &amp; Imitation Fashion Jewellery</span>
-    <h1>Adorn Every Occasion<br>with <em>Timeless Jewellery.</em></h1>
+    <h1>Adorn every <span class="pill">occasion</span><br>with <span class="accent">timeless jewellery.</span></h1>
     <p>Bridal sets, temple classics and festive pieces from Begum Bazar, Hyderabad — drag the tiles above, pick your look, order on WhatsApp.</p>
     <div class="btns"><a class="b1" href="https://wa.me/919515232063">Order on WhatsApp</a><a class="b2" href="#templates">Explore Collection ▸</a></div>
   </div>
