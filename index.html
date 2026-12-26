@@ -906,7 +906,7 @@
   .spec-arc{position:absolute;z-index:1;pointer-events:none;left:16%;top:-6%;width:560px;height:560px;border-radius:50%;
     border:3px dotted rgba(255,255,255,.9);border-color:transparent rgba(255,255,255,.95) transparent transparent;transform:rotate(-24deg);filter:blur(.4px)}
   /* faint necklace line-art, right — vague presence only */
-  .necklace{position:absolute;z-index:1;right:-70px;top:-40px;width:min(560px,58vw);opacity:.5;pointer-events:none}
+  .necklace{position:absolute;z-index:1;right:0;top:0;height:100%;width:min(520px,55vw);object-fit:cover;object-position:right top;opacity:.85;pointer-events:none;mix-blend-mode:multiply}
   .templates-stage{position:relative;z-index:2;margin-top:0!important}
   .templates-canvas{aspect-ratio:auto!important;height:min(36dvh,300px)!important}
   @media(max-width:639px){.templates-canvas{height:min(44dvh,380px)!important}.spec{left:60%;height:170px}.spec-arc{width:320px;height:320px}}
@@ -935,14 +935,7 @@
 </header>
 <section id="templates" class="templates-section">
   <div class="spec-arc" aria-hidden="true"></div><div class="spec" aria-hidden="true"></div>
-  <svg class="necklace" viewBox="0 0 500 500" fill="none" stroke="#d9b877" stroke-width="1.6" aria-hidden="true">
-<circle cx="500" cy="0" r="180" stroke-dasharray="0.1 9" stroke-linecap="round" stroke-width="5"/>
-<circle cx="500" cy="0" r="225" stroke-dasharray="0.1 11" stroke-linecap="round" stroke-width="6"/>
-<circle cx="500" cy="0" r="272"/>
-<circle cx="500" cy="0" r="318" stroke-dasharray="0.1 13" stroke-linecap="round" stroke-width="7"/>
-<circle cx="500" cy="0" r="368"/>
-<g fill="none"><path d="M205 255 q10 22 0 34 q-10 -12 0 -34"/><path d="M268 300 q10 22 0 34 q-10 -12 0 -34"/><path d="M345 330 q10 22 0 34 q-10 -12 0 -34"/><path d="M150 205 q9 20 0 30 q-9 -10 0 -30"/><path d="M425 345 q10 22 0 34 q-10 -12 0 -34"/></g>
-</svg>
+  <img class="necklace" src="necklace.png" alt="" aria-hidden="true">
   <div class="templates-stage">
         <canvas id="templates-canvas" class="templates-canvas" data-cursor="Drag" data-cursor-shape="grab" aria-label="Template previews carousel"></canvas>
         <div id="templates-meta" class="templates-meta">
