@@ -905,8 +905,6 @@
     background:linear-gradient(180deg,transparent,#fff 30%,#fff 70%,transparent);filter:blur(14px);opacity:.95;border-radius:50%}
   .spec-arc{position:absolute;z-index:1;pointer-events:none;left:16%;top:-6%;width:560px;height:560px;border-radius:50%;
     border:3px dotted rgba(255,255,255,.9);border-color:transparent rgba(255,255,255,.95) transparent transparent;transform:rotate(-24deg);filter:blur(.4px)}
-  /* faint necklace line-art, right — vague presence only */
-  .necklace{position:absolute;z-index:0;right:0;top:0;height:58%;width:min(360px,42vw);object-fit:cover;object-position:right top;opacity:.38;pointer-events:none}
   #templates::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(70% 80% at 88% 0%,rgba(255,250,235,.35),transparent 60%),linear-gradient(52deg,rgba(185,130,36,.18),transparent 55%)}
   .templates-stage{position:relative;z-index:2;margin-top:0!important}
   .templates-canvas{aspect-ratio:auto!important;height:min(36dvh,300px)!important}
@@ -936,7 +934,6 @@
 </header>
 <section id="templates" class="templates-section">
   <div class="spec-arc" aria-hidden="true"></div><div class="spec" aria-hidden="true"></div>
-  <img class="necklace" src="necklace.png" alt="" aria-hidden="true">
   <div class="templates-stage">
         <canvas id="templates-canvas" class="templates-canvas" data-cursor="Drag" data-cursor-shape="grab" aria-label="Template previews carousel"></canvas>
         <div id="templates-meta" class="templates-meta">
