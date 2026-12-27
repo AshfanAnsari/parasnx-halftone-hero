@@ -27,7 +27,7 @@
       --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-sans: var(--font-inter-tight);
       --font-mono: var(--font-geist-mono);
-      --background: #efefed;
+      --background: #ffffff;
       --foreground: #000000;
       --white: #ffffff;
       --purple: #a574f4;
@@ -1069,7 +1069,6 @@
   </section>
   <div class="hero-sheet" id="heroSheet">
     <div class="fluid-wrap" data-fluid-palette="light" data-fluid-sticky="true" aria-hidden="true">
-      <div class="fluid-dots"></div>
     </div>
     <header class="pnav">
   <div class="brand"><img src="logo.svg" alt="Paras NX logo">PARAS NX</div>
@@ -1745,16 +1744,14 @@
 
 <style id="paras-nicecrate-fluid">
   /* NiceCrate clone background copied verbatim (user approved): fluid-wake
-     WebGL field + dot overlay on --background #efefed. No gold background. */
-  :root{--background:#efefed}
-  body{background:#efefed}
+     WebGL golden fluid on pure white Apple background. Dots dropped. */
+  :root{--background:#ffffff}
+  body{background:#ffffff}
   .fluid-wrap{pointer-events:none;position:absolute;inset:0;z-index:0}
   .fluid-canvas-sticky{position:sticky;top:0;display:block;height:100lvh;width:100%}
   .fluid-canvas-abs{position:absolute;inset:0;display:block;width:100%;height:100%}
-  .fluid-dots{position:absolute;inset:0;z-index:1;
-    background-image:radial-gradient(circle,rgba(0,0,0,0.12) 0.45px,transparent 0.95px);
-    background-size:6.4px 6.4px}
-  .hero-sheet{background:#efefed;border-bottom:1px solid rgba(0,0,0,.18)}
+  .fluid-dots{display:none!important}
+  .hero-sheet{background:#ffffff;border-bottom:1px solid rgba(0,0,0,.18)}
   .pnav{position:relative;z-index:3;background:transparent;border-bottom:1px solid rgba(0,0,0,.16)}
   .pnav .brand{color:#111}
   .pnav nav span{color:rgba(0,0,0,.72)}
@@ -1763,7 +1760,7 @@
   #templates::before,#templates::after{display:none!important}
   #templates .spec,#templates .spec-arc{display:none!important}
   .templates-stage,.hero-text{position:relative;z-index:2}
-  .scroll-cue{z-index:3;background:#efefed;color:#111;border-color:rgba(0,0,0,.18)}
+  .scroll-cue{z-index:3;background:#ffffff;color:#111;border-color:rgba(0,0,0,.18)}
   #tpl-title{color:#111}
   .templates-tag{color:rgba(0,0,0,.72)!important;border-color:rgba(0,0,0,.35)!important;background:rgba(255,255,255,.45)}
   .templates-meta{border-bottom:1px solid rgba(0,0,0,.16)}
@@ -1786,7 +1783,7 @@
       const isSticky = container.dataset.fluidSticky === "true";
       const palette = isDark
         ? { light: [0.125, 0.125, 0.125], shade: [0.035, 0.035, 0.035] }
-        : { light: [1, 1, 1], shade: [0.78, 0.78, 0.78] };
+        : { light: [1, 1, 1], shade: [0.96, 0.84, 0.55] };
 
       const canvas = document.createElement("canvas");
       canvas.className = isSticky ? "fluid-canvas-sticky" : "fluid-canvas-abs";
