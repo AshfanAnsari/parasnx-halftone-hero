@@ -1374,7 +1374,7 @@
       const scales = new Float32Array(slots).fill(1), linkP = new Float32Array(64), linkAB = new Float32Array(64);
       const uCard = new Float32Array(64), uLayer = new Float32Array(16), uRot = new Float32Array(16), hoverArr = new Float32Array(16);
       const mouse = { x: 0, y: 0, over: false }, drag = { on: false, sx: 0, st: 0, lx: 0, lt: 0, vel: 0, moved: 0 };
-      let visible = true, activeIdx = 0, hitCards = [], entryTween = null;
+      let visible = true, activeIdx = 0, hitCards = [], entryStart = 0;
 
       const metrics = () => { const W = Math.min((window.innerWidth < 640 ? 0.86 : 0.40) * sz.w, 1.6 * 0.92 * sz.h), gap = 0.02 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
       const hitAt = (x, y) => hitCards.find(c => Math.abs(x - c.x) < c.hw && Math.abs(y - c.y) < c.hh);
@@ -1424,14 +1424,19 @@
 
       new IntersectionObserver(([ent]) => {
         visible = ent.isIntersecting;
-        if (ent.intersectionRatio >= 0.1 && !entryTween) {
-          entryTween = gsap.to(st, { entry: 1, duration: REDUCED_MOTION ? 0.01 : 1.6, ease: "none" });
+        if (ent.intersectionRatio >= 0.1 && !entryStart) {
+          /* Wall-clock entry, NOT a gsap tween: gsap lag-smoothing stretched
+             the 1.6s tween for many seconds under GPU load (two WebGL
+             fields), leaving tiles shifted left and the right side empty. */
+          entryStart = performance.now();
+          if (REDUCED_MOTION) st.entry = 1;
         }
       }, { threshold: [0, 0.1] }).observe(canvas);
 
       let prevT = performance.now();
       gsap.ticker.add(() => {
-        const now = performance.now(), dt = Math.min(0.05, (now - prevT) / 1000); prevT = now;
+        const now = performance.now(), dt = Math.min(0.1, (now - prevT) / 1000); prevT = now; /* 0.1 cap: 0.05 made motion slow-mo under low fps */
+        if (entryStart && st.entry < 1) st.entry = Math.min(1, (now - entryStart) / 1100);
         if (!visible) return;
         st.time += dt;
         const ready = st.entry >= 1;
@@ -1455,7 +1460,10 @@
         const { W, H, restGap, step } = metrics();
         const hov = (mouse.over && !drag.on && ready) ? hitAt(mouse.x, mouse.y) : null;
         const eVal = ready ? 1 : st.entry;
-        const slideIn = -((1 - easeIO(Math.min(1, eVal / 0.7))) * (sz.w + W));
+        /* Short slide only: the old -(canvas width + tile) travel left the
+           whole right side empty until entry finished. Tiles must fill the
+           width at every moment, entry included. */
+        const slideIn = -((1 - easeIO(Math.min(1, eVal / 0.7))) * step * 0.45);
         const eStep = W + restGap * (0.42 + 0.58 * smooth(0.35, 0.95, eVal));
 
         hitCards = [];
