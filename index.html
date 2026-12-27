@@ -1102,18 +1102,10 @@
   <a class="cta" href="https://wa.me/919515232063">Shop Now</a>
 </header>
 <section id="templates" class="templates-section">
-  <div class="templates-stage">
-        <canvas id="templates-canvas" class="templates-canvas" data-cursor="Drag" data-cursor-shape="grab" aria-label="Template previews carousel"></canvas>
-        <div id="templates-meta" class="templates-meta">
-          <div class="overflow-hidden"><p id="tpl-title" class="meta-line"></p></div>
-          <div class="overflow-hidden" style="margin-top:0.75rem;"><ul id="tpl-tags" class="meta-line templates-tags"></ul></div>
-        </div>
-      </div>
-    
   <div class="hero-text">
     <span class="badge">✦ 1 Gram Gold &amp; Imitation Fashion Jewellery</span>
     <h1><span class="word-line word-line-1">Adorn every <span class="pill">occasion</span></span><br><span class="word-line word-line-2">with <span class="accent">timeless jewellery.</span></span></h1>
-    <p>Bridal sets, temple classics and festive pieces from Begum Bazar, Hyderabad — drag the tiles above, pick your look, order on WhatsApp.</p>
+    <p>Bridal sets, temple classics and festive pieces from Begum Bazar, Hyderabad — drag the tiles below, pick your look, order on WhatsApp.</p>
     <div class="btns"><a class="b1" href="https://wa.me/919515232063">Order on WhatsApp</a><a class="b2" href="#categories" id="exploreBtn">Explore Collection ▸</a></div>
     <aside class="hero-aside" aria-label="Showroom details">
       <div><span>Flagship</span><strong>Begum Bazar, Hyderabad</strong></div>
@@ -1121,6 +1113,13 @@
       <div><span>Order</span><strong>WhatsApp 95152 32063</strong></div>
     </aside>
   </div>
+  <div class="templates-stage">
+        <canvas id="templates-canvas" class="templates-canvas" data-cursor="Drag" data-cursor-shape="grab" aria-label="Template previews carousel"></canvas>
+        <div id="templates-meta" class="templates-meta">
+          <div class="overflow-hidden"><p id="tpl-title" class="meta-line"></p></div>
+          <div class="overflow-hidden" style="margin-top:0.75rem;"><ul id="tpl-tags" class="meta-line templates-tags"></ul></div>
+        </div>
+      </div>
 </section>
     <div class="scroll-cue" id="scrollCue">Scroll <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
   </div>
@@ -1908,6 +1907,63 @@
   @media(prefers-reduced-motion:reduce){
     .cat-head,.cat-tile img{transform:none}
   }
+</style>
+
+<style id="paras-nicecrate-theme">
+  /* NiceCrate theme (his screenshot): black notch nav, dotted fluid-grey
+     field, centred giant headline with purple pill word + orange accent,
+     carousel moved to the lower side of the hero. Categories/bestsellers
+     untouched. */
+  .hero-sheet{background:
+    radial-gradient(circle,rgba(0,0,0,.13) .45px,transparent .95px),
+    radial-gradient(62% 52% at 50% 36%,rgba(255,255,255,.95),transparent 72%),
+    radial-gradient(46% 42% at 84% 18%,rgba(0,0,0,.10),transparent 72%),
+    radial-gradient(52% 46% at 10% 80%,rgba(0,0,0,.08),transparent 72%),
+    #efefed;
+    background-size:6.4px 6.4px,100% 100%,100% 100%,100% 100%;border-bottom:none}
+  .pnav{height:62px;background:#050505;border-bottom:none;border-radius:0 0 26px 26px;padding:0 1.2rem;gap:1rem}
+  .pnav .brand{color:#fff}
+  .pnav nav{gap:2rem}
+  .pnav nav span{color:#fff;border-left:none;padding:0;font-weight:550}
+  .pnav .cta{align-self:center;background:#9d6bff;color:#fff;border-radius:999px;border-left:none;padding:.65rem 1.35rem;font-weight:650}
+  #templates{grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+  .hero-text{display:block;text-align:center;padding:clamp(.8rem,3.5svh,2.4rem) 1.5rem .4rem;position:relative}
+  .hero-text::before,.hero-text::after{position:absolute;top:38%;font-size:2rem;line-height:1;pointer-events:none}
+  .hero-text::before{content:"\2726";left:6vw;color:#9d6bff}
+  .hero-text::after{content:"\2726";right:6vw;color:#ff4a2d}
+  .hero-text .badge{background:transparent;color:rgba(0,0,0,.55);font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.22em;padding:0;border-radius:0}
+  .hero-text h1{color:#0a0a0a;font-weight:560;letter-spacing:-.04em;font-size:clamp(2.5rem,min(6.2vw,9.5svh),5.6rem);line-height:1.02;margin:.7rem 0 .8rem}
+  .hero-text h1 .pill{background:#9d6bff;color:#fff;border-radius:999px;padding:0 .34em .09em}
+  .hero-text h1 .accent{color:#ff4a2d}
+  .hero-text p{margin:0 auto;color:rgba(0,0,0,.62);max-width:620px}
+  .hero-text .btns{justify-content:center;gap:.7rem;margin-top:1rem}
+  .hero-text .b1{background:#0a0a0a;color:#fff;border:none;border-radius:999px;padding:.72rem 1.6rem}
+  .hero-text .b2{background:transparent;color:#111;border:1px solid rgba(0,0,0,.28);border-radius:999px;padding:.72rem 1.6rem}
+  .hero-aside{display:none}
+  .templates-stage{padding-top:6px!important}
+  .templates-meta{border-bottom:none}
+  .scroll-cue{background:#0a0a0a;color:#fff;border:none;border-radius:999px;padding:.6rem 1.1rem;right:1.2rem;bottom:1rem}
+  @media(max-width:900px){.pnav nav{display:none}.hero-text::before{left:3vw}.hero-text::after{right:3vw}}
+  @media(max-width:639px){
+    .pnav{height:56px;border-radius:0 0 18px 18px;padding:0 .9rem}
+    .hero-text{padding-top:1rem}
+    .hero-text h1{font-size:clamp(2.2rem,10.5vw,2.9rem)!important}
+    .hero-text::before,.hero-text::after{font-size:1.3rem;top:30%}
+    .scroll-cue{display:none}
+  }
+  @media(min-width:640px) and (max-height:820px){
+    .hero-text{padding-top:.7rem}
+    .hero-text h1{font-size:clamp(2.1rem,min(5vw,8svh),3.6rem)!important;margin:.45rem 0 .5rem}
+    .hero-text .btns{margin-top:.65rem}
+  }
+
+  .hero-text>*{justify-self:center}
+  .hero-text h1{text-align:center}
+  .hero-text::before{left:3.5vw;top:24%}
+  .scroll-cue{left:1.2rem;right:auto}
+  @media(max-width:639px){.hero-text .badge{font-size:.6rem;letter-spacing:.14em}}
+  .hero-text>*{width:100%}
+  .hero-text .badge{width:auto}
 </style>
 </body>
 </html>
