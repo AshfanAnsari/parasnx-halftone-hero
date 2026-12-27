@@ -1707,5 +1707,59 @@
   })();
 })();
 </script>
+
+<style id="paras-cursor-effect">
+  /* Sybiosme cursor effect: soft light + brightened halftone dots follow the cursor,
+     foreground layers drift opposite at different depths (layered parallax) */
+  .cursor-glow,.cursor-dots{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .55s ease}
+  .cursor-glow{background:radial-gradient(560px circle at var(--glow-x,72%) var(--glow-y,18%),
+    rgba(255,253,242,.62) 0%,rgba(255,246,220,.28) 36%,rgba(255,246,220,0) 68%);mix-blend-mode:screen}
+  .cursor-dots{background-image:radial-gradient(circle,rgba(255,255,255,.95) 1px,transparent 1.5px);
+    background-size:7px 7px;
+    -webkit-mask-image:radial-gradient(360px circle at var(--glow-x,72%) var(--glow-y,18%),#000 0%,rgba(0,0,0,.5) 55%,transparent 78%);
+            mask-image:radial-gradient(360px circle at var(--glow-x,72%) var(--glow-y,18%),#000 0%,rgba(0,0,0,.5) 55%,transparent 78%)}
+  #templates.cursor-on .cursor-glow,#templates.cursor-on .cursor-dots{opacity:1}
+  .templates-stage{transform:translate3d(var(--par-stage-x,0px),var(--par-stage-y,0px),0);will-change:transform}
+  .hero-text{transform:translate3d(var(--par-text-x,0px),calc(var(--scroll-y,0px) + var(--par-text-y,0px)),0)}
+  @media(pointer:coarse){.cursor-glow,.cursor-dots{display:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!matchMedia('(pointer: fine)').matches)return;
+  var tpl=document.getElementById('templates'); if(!tpl)return;
+  ['cursor-glow','cursor-dots'].forEach(function(c){
+    var d=document.createElement('div'); d.className=c; d.setAttribute('aria-hidden','true');
+    tpl.insertBefore(d,tpl.firstChild);
+  });
+  var tx=0,ty=0,cx=0,cy=0,gx=72,gy=18,cgx=72,cgy=18,inside=false;
+  addEventListener('pointermove',function(e){
+    var r=tpl.getBoundingClientRect();
+    if(e.clientY<r.top||e.clientY>r.bottom){inside=false;tpl.classList.remove('cursor-on');tx=0;ty=0;return;}
+    inside=true; tpl.classList.add('cursor-on');
+    gx=(e.clientX-r.left)/r.width*100; gy=(e.clientY-r.top)/r.height*100;
+    tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5;
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',function(){
+    inside=false; tpl.classList.remove('cursor-on'); tx=0; ty=0;
+  });
+  var last=performance.now();
+  (function loop(now){
+    /* damped follow = Sybiosme soft lag, light trails the cursor slightly (time-based) */
+    var dt=Math.min(64,(now||last)-last); last=now||last;
+    var k=1-Math.exp(-dt/110), kg=1-Math.exp(-dt/85);
+    cx+=(tx-cx)*k; cy+=(ty-cy)*k;
+    cgx+=(gx-cgx)*kg; cgy+=(gy-cgy)*kg;
+    tpl.style.setProperty('--glow-x',cgx+'%');
+    tpl.style.setProperty('--glow-y',cgy+'%');
+    /* depth: tiles (foreground) drift most, headline less, both opposite the cursor */
+    tpl.style.setProperty('--par-stage-x',(-cx*34)+'px');
+    tpl.style.setProperty('--par-stage-y',(-cy*18)+'px');
+    tpl.style.setProperty('--par-text-x',(-cx*14)+'px');
+    tpl.style.setProperty('--par-text-y',(-cy*6)+'px');
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
 </body>
 </html>
