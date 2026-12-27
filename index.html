@@ -1074,6 +1074,7 @@
   <a class="cta" href="https://wa.me/919515232063">Shop Now</a>
 </header>
 <section id="templates" class="templates-section">
+  <canvas id="dotField" class="dot-field" aria-hidden="true"></canvas>
   <div class="spec" aria-hidden="true"></div>
   <div class="templates-stage">
         <canvas id="templates-canvas" class="templates-canvas" data-cursor="Drag" data-cursor-shape="grab" aria-label="Template previews carousel"></canvas>
@@ -1732,5 +1733,106 @@
   /* Cursor = NiceCrate clone custom cursor only (You pill + morphing arrow/
      point/grab, Drag label on carousel). No white spotlight/highlight. */
 </style>
+
+<style id="paras-dot-field-b">
+  /* Option B: Canvas 2D dot field. Dots ARE the light (Sybiosme), not a CSS
+     wallpaper: size/alpha come from a light function (fog + curved streak),
+     drawn per frame on a canvas under the UI. The field is anchored to the
+     viewport (pattern + light evaluated in viewport coords) while the hero
+     sheet slides up over the categories, and it morphs on the SAME damped
+     scroll clock as the headline word drift. Static CSS dots + specular
+     slash removed: the streak now lives inside the field itself. */
+  #templates::before{display:none!important}
+  #templates .spec{display:none!important}
+  .dot-field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+</style>
+<script>
+(function(){
+  var tpl=document.getElementById('templates');
+  var cv=document.getElementById('dotField');
+  if(!tpl||!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(pointer: fine)').matches;
+  var W=0,H=0,dpr=1,spacing=10;
+  /* one clock: same damped progress (lerp .085) as the word drift */
+  var target=0,current=0;
+  /* cursor drifts the LIGHT slightly (streak centre), never a white torch */
+  var cx=.72,cy=.18,tx=.72,ty=.18;
+  function measure(){target=Math.min(1,Math.max(0,scrollY/Math.max(1,innerHeight)));}
+  function resize(){
+    var r=tpl.getBoundingClientRect();
+    W=Math.max(1,r.width);H=Math.max(1,r.height);
+    dpr=Math.min(1.5,window.devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    /* ~9-11k dots max: living field, safe on phone */
+    spacing=Math.max(9,Math.min(14,Math.sqrt(W*H/9500)));
+    if(reduced)draw(0);
+  }
+  if(fine&&!reduced){
+    addEventListener('pointermove',function(e){
+      tx=e.clientX/Math.max(1,innerWidth);ty=e.clientY/Math.max(1,innerHeight);
+    },{passive:true});
+  }
+  function draw(t){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var vh=innerHeight||1, navH=Math.max(0,vh-H);
+    var p=current;
+    /* scroll morph: streak sweeps left + widens + calms as hero lifts,
+       field dissolves into the white categories screen by p=1 */
+    var fade=1-Math.max(0,(p-.55)/.45);
+    if(fade<=0)return;
+    var streakX=.86-.38*p+(cx-.72)*.10;          /* light centre, top */
+    var streakSlope=.42-.18*p;                    /* curve lean */
+    var streakW=.075+.10*p;                       /* widens on scroll */
+    var calm=1-.45*p;
+    /* viewport anchoring: grid + light use viewport Y, so the field stays
+       put while the sheet (and its gold panel) slides up past it */
+    var offY=((scrollY%spacing)+spacing)%spacing;
+    var breathe=reduced?0:Math.sin(t*.00022)*.035;
+    for(var gy=-spacing+offY;gy<H+spacing;gy+=spacing){
+      var vy=gy+navH-scrollY;                     /* viewport-space y */
+      var v=vy/vh;
+      if(v<-.05||v>1.05)continue;
+      var rowLight=.30+.42*(1-v);                 /* fog: brighter up top */
+      var sc=streakX-streakSlope*v+breathe+Math.sin(v*2.6+t*.00016)*.018;
+      for(var gx=spacing*.5;gx<W+spacing;gx+=spacing){
+        var u=gx/W;
+        var d=(u-sc)/streakW;
+        var streak=Math.exp(-d*d*.5);
+        var fog=.10*Math.sin(u*5.2+v*3.1+t*.00013)+.07*Math.sin(u*2.3-v*4.4-t*.00009);
+        var light=(rowLight+.28*u+fog)*.62+streak*.95*calm;
+        light*=fade;
+        if(light<.14)continue;
+        var r=spacing*.30*Math.min(1,light);
+        if(r<.35)continue;
+        var a=Math.min(.92,.18+light*.72);
+        /* warm white dots; deep-gold dots in the dark fog corner so the
+           field reads everywhere, not only near the light */
+        ctx.fillStyle=light>.42?'rgba(255,250,235,'+a+')':'rgba(122,82,6,'+(a*.55)+')';
+        ctx.beginPath();ctx.arc(gx,gy,r,0,6.2832);ctx.fill();
+      }
+    }
+  }
+  var running=false;
+  function loop(t){
+    if(document.hidden||current>=1&&target>=1){running=false;return;}
+    current+=(target-current)*.085;
+    if(Math.abs(target-current)<.0005)current=target;
+    cx+=(tx-cx)*.045;cy+=(ty-cy)*.045;
+    draw(t||0);
+    requestAnimationFrame(loop);
+  }
+  function kick(){measure();if(!running&&!reduced){running=true;requestAnimationFrame(loop);}}
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',function(){resize();kick();},{passive:true});
+  document.addEventListener('visibilitychange',kick);
+  measure();current=target;resize();
+  if(reduced){draw(0);}else{kick();}
+  /* debug/QA hook: lets verification read the field state, no visual effect */
+  window.__dotField={state:function(){return{current:current,target:target,spacing:spacing,w:W,h:H};}};
+})();
+</script>
 </body>
 </html>
