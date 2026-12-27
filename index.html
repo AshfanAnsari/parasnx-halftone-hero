@@ -1867,20 +1867,36 @@
      170-270 bestsellers sheet (top at 270svh via -100svh margin) rises
      and COVERS the pinned categories; panel drifts up a little, scales, dims. */
   .reveal-stage{height:370svh;background:#fff}
+  /* dark-brown section background (his reference), tiles stay full-bleed
+     exactly as before — no dome/arch shape, no white cards */
   .cat-wrap{height:100svh;place-items:center;overflow:hidden;
-    background:#8a5a08 url("gold-silk.jpg") center var(--silk-y,0%)/cover no-repeat}
+    background:linear-gradient(180deg,#341c10,#2b170d 55%,#241209)}
   .cat-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(58,34,0,.38),rgba(58,34,0,0) 26%,rgba(58,34,0,0) 72%,rgba(58,34,0,.42))}
-  /* silk top/bottom only: panel flush to both sides, no side silk */
+    background:radial-gradient(120% 70% at 50% 0%,rgba(255,214,150,.10),rgba(255,214,150,0) 55%)}
+  /* panel flush to both sides, same dark brown so the whole section reads
+     as one dark-brown background behind the full-bleed tiles */
   .cat-wrap{grid-template-columns:minmax(0,1fr)}
   .cat-panel{position:relative;z-index:1;width:100vw;max-width:100vw;
     height:calc(100svh - clamp(36px,7svh,72px));border-radius:0;overflow:hidden;
-    border-top:1px solid rgba(255,240,200,.55);border-bottom:1px solid rgba(255,240,200,.55);
-    box-shadow:0 34px 70px rgba(43,24,0,.45),0 -18px 44px rgba(43,24,0,.35),inset 0 1px 0 #fff;
+    background:#2b170d;color:#f7ead9;
+    border-top:1px solid rgba(255,240,200,.22);border-bottom:1px solid rgba(255,240,200,.22);
+    box-shadow:0 34px 70px rgba(0,0,0,.45),0 -18px 44px rgba(0,0,0,.35);
     will-change:transform,filter;transform-origin:50% 60%}
   .cat-head{transform:translate3d(0,calc((1 - var(--cat-p,1)) * 18px),0)}
   .cat-tile img{transform:translate3d(0,calc((var(--cat-p,1) - .5) * -16px),0) scale(1.09)}
   .cat-tile:hover img{transform:translate3d(0,calc((var(--cat-p,1) - .5) * -16px),0) scale(1.13)}
+  .cat-head{border-bottom:1px solid rgba(255,240,220,.16)}
+  .cat-eyebrow{color:rgba(247,234,217,.62)}
+  .cat-head h2{color:#fbf3e6;line-height:1.12;padding-bottom:.06em}
+  .cat-head h2 span{color:rgba(247,234,217,.55)}
+  .cat-note{color:rgba(247,234,217,.66)}
+  .cat-grid{border-bottom:1px solid rgba(255,240,220,.16)}
+  .cat-tile{background:#2b170d;transition:none;border-right:1px solid rgba(255,240,220,.16);border-bottom:1px solid rgba(255,240,220,.16)}
+  .cat-tile:hover{background:#38200f;transition:background .3s}
+  .cat-tile img{border-radius:0}
+  .cat-tile h3{color:#fbf3e6}
+  .cat-tile p{color:rgba(247,234,217,.64)}
+  .cat-tile .shop{color:#e8c07a}
   /* lower sheet covers upper section, Buttermax-style */
   .best{position:relative;z-index:5;margin-top:-100svh;background:#fff;
     border-radius:26px 26px 0 0;border-top:none;
