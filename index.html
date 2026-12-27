@@ -1612,13 +1612,7 @@
     if(btn)btn.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();lenis.scrollTo(window.innerHeight,{duration:1.4});},true);
   }
   if(reduced||!tpl)return;
-  var tx=.72,ty=.18,cx=.72,cy=.18;
-  addEventListener('pointermove',function(e){tx=e.clientX/innerWidth;ty=e.clientY/innerHeight;},{passive:true});
   (function loop(){
-    cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
-    tpl.style.setProperty('--mx',(cx*100)+'%'); tpl.style.setProperty('--my',(cy*100)+'%');
-    tpl.style.setProperty('--sx',((cx-.5)*70)+'px'); tpl.style.setProperty('--sy',((cy-.5)*40)+'px');
-    tpl.style.setProperty('--ax',((cx-.5)*-26)+'px'); tpl.style.setProperty('--ay',((cy-.5)*-18)+'px');
     /* scroll motion: headline/spec parallax as hero sheet lifts (Sybiosme giant-word drift) */
     var p=Math.min(1,Math.max(0,scrollY/innerHeight));
     tpl.style.setProperty('--scroll-y',(-p*46)+'px');
@@ -1708,58 +1702,35 @@
 })();
 </script>
 
-<style id="paras-cursor-effect">
-  /* Sybiosme cursor effect: soft light + brightened halftone dots follow the cursor,
-     foreground layers drift opposite at different depths (layered parallax) */
-  .cursor-glow,.cursor-dots{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .55s ease}
-  .cursor-glow{background:radial-gradient(560px circle at var(--glow-x,72%) var(--glow-y,18%),
-    rgba(255,253,242,.62) 0%,rgba(255,246,220,.28) 36%,rgba(255,246,220,0) 68%);mix-blend-mode:screen}
-  .cursor-dots{background-image:radial-gradient(circle,rgba(255,255,255,.95) 1px,transparent 1.5px);
-    background-size:7px 7px;
-    -webkit-mask-image:radial-gradient(360px circle at var(--glow-x,72%) var(--glow-y,18%),#000 0%,rgba(0,0,0,.5) 55%,transparent 78%);
-            mask-image:radial-gradient(360px circle at var(--glow-x,72%) var(--glow-y,18%),#000 0%,rgba(0,0,0,.5) 55%,transparent 78%)}
-  #templates.cursor-on .cursor-glow,#templates.cursor-on .cursor-dots{opacity:1}
-  .templates-stage{transform:translate3d(var(--par-stage-x,0px),var(--par-stage-y,0px),0);will-change:transform}
-  .hero-text{transform:translate3d(var(--par-text-x,0px),calc(var(--scroll-y,0px) + var(--par-text-y,0px)),0)}
-  @media(pointer:coarse){.cursor-glow,.cursor-dots{display:none}}
+
+<style id="paras-hero-fit">
+  /* ROOT FIX for bottom cropping: hero sheet is a flex column, #templates is a
+     grid (carousel row shrinks, text row auto). Content can never exceed the
+     sheet, so buttons/aside/meta are never clipped by overflow:hidden. */
+  .reveal-stage{height:200svh}
+  .cat-wrap{height:100svh}
+  .cat-panel{height:100svh}
+  .hero-sheet{height:100svh;display:flex;flex-direction:column;box-sizing:border-box}
+  .pnav{flex:0 0 auto}
+  #templates{flex:1 1 auto;min-height:0;height:auto!important;display:grid;grid-template-rows:minmax(0,min(46svh,430px)) auto;align-content:space-between}
+  .templates-stage{min-height:0;display:flex;flex-direction:column;padding-top:12px!important;transform:none!important}
+  .templates-canvas,.templates-fallback{flex:1 1 auto;min-height:0;height:auto!important}
+  .templates-meta{flex:0 0 auto;padding-top:.3rem!important;padding-bottom:.5rem!important}
+  .hero-text{min-height:0;transform:translate3d(0,var(--scroll-y,0px),0)}
+  .hero-text h1{font-size:clamp(2rem,min(5.4vw,8svh),4.8rem)}
+  .hero-aside div{padding:.55rem 0}
+  @media(max-height:780px){
+    .hero-text h1{font-size:clamp(1.9rem,min(4.6vw,7.2svh),3.4rem)!important}
+    .hero-text{padding-top:.55rem;padding-bottom:calc(.8rem + env(safe-area-inset-bottom))}
+    .hero-aside div{padding:.38rem 0}
+    .templates-stage{padding-top:8px!important}
+  }
+  @media(max-width:639px){
+    .hero-text h1{font-size:clamp(1.9rem,9.5vw,2.4rem)!important}
+    .templates-stage{padding-top:10px!important}
+  }
+  /* Cursor = NiceCrate clone custom cursor only (You pill + morphing arrow/
+     point/grab, Drag label on carousel). No white spotlight/highlight. */
 </style>
-<script>
-(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  if(!matchMedia('(pointer: fine)').matches)return;
-  var tpl=document.getElementById('templates'); if(!tpl)return;
-  ['cursor-glow','cursor-dots'].forEach(function(c){
-    var d=document.createElement('div'); d.className=c; d.setAttribute('aria-hidden','true');
-    tpl.insertBefore(d,tpl.firstChild);
-  });
-  var tx=0,ty=0,cx=0,cy=0,gx=72,gy=18,cgx=72,cgy=18,inside=false;
-  addEventListener('pointermove',function(e){
-    var r=tpl.getBoundingClientRect();
-    if(e.clientY<r.top||e.clientY>r.bottom){inside=false;tpl.classList.remove('cursor-on');tx=0;ty=0;return;}
-    inside=true; tpl.classList.add('cursor-on');
-    gx=(e.clientX-r.left)/r.width*100; gy=(e.clientY-r.top)/r.height*100;
-    tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5;
-  },{passive:true});
-  document.documentElement.addEventListener('pointerleave',function(){
-    inside=false; tpl.classList.remove('cursor-on'); tx=0; ty=0;
-  });
-  var last=performance.now();
-  (function loop(now){
-    /* damped follow = Sybiosme soft lag, light trails the cursor slightly (time-based) */
-    var dt=Math.min(64,(now||last)-last); last=now||last;
-    var k=1-Math.exp(-dt/110), kg=1-Math.exp(-dt/85);
-    cx+=(tx-cx)*k; cy+=(ty-cy)*k;
-    cgx+=(gx-cgx)*kg; cgy+=(gy-cgy)*kg;
-    tpl.style.setProperty('--glow-x',cgx+'%');
-    tpl.style.setProperty('--glow-y',cgy+'%');
-    /* depth: tiles (foreground) drift most, headline less, both opposite the cursor */
-    tpl.style.setProperty('--par-stage-x',(-cx*34)+'px');
-    tpl.style.setProperty('--par-stage-y',(-cy*18)+'px');
-    tpl.style.setProperty('--par-text-x',(-cx*14)+'px');
-    tpl.style.setProperty('--par-text-y',(-cy*6)+'px');
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
 </body>
 </html>
