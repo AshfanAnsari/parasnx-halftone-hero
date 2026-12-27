@@ -1074,7 +1074,7 @@
   <a class="cta" href="https://wa.me/919515232063">Shop Now</a>
 </header>
 <section id="templates" class="templates-section">
-  <div class="spec-arc" aria-hidden="true"></div><div class="spec" aria-hidden="true"></div>
+  <div class="spec" aria-hidden="true"></div>
   <div class="templates-stage">
         <canvas id="templates-canvas" class="templates-canvas" data-cursor="Drag" data-cursor-shape="grab" aria-label="Template previews carousel"></canvas>
         <div id="templates-meta" class="templates-meta">
@@ -1085,7 +1085,7 @@
     
   <div class="hero-text">
     <span class="badge">✦ 1 Gram Gold &amp; Imitation Fashion Jewellery</span>
-    <h1>Adorn every <span class="pill">occasion</span><br>with <span class="accent">timeless jewellery.</span></h1>
+    <h1><span class="word-line word-line-1">Adorn every <span class="pill">occasion</span></span><br><span class="word-line word-line-2">with <span class="accent">timeless jewellery.</span></span></h1>
     <p>Bridal sets, temple classics and festive pieces from Begum Bazar, Hyderabad — drag the tiles above, pick your look, order on WhatsApp.</p>
     <div class="btns"><a class="b1" href="https://wa.me/919515232063">Order on WhatsApp</a><a class="b2" href="#categories" id="exploreBtn">Explore Collection ▸</a></div>
     <aside class="hero-aside" aria-label="Showroom details">
@@ -1676,5 +1676,36 @@
     .spec{left:62%;opacity:.22}
   }
 </style>
+
+<style id="paras-word-scroll-motion">
+  /* white dotted arc removed for good */
+  .spec-arc{display:none!important}
+  /* Sybiosme word motion: headline lines drift opposite ways as hero scrolls up */
+  .hero-text h1 .word-line{display:inline-block;will-change:transform}
+  @media(min-width:640px){.hero-text h1 .word-line{white-space:nowrap}}
+  .hero-text h1 .word-line-1{transform:translate3d(var(--word-x1,0px),0,0)}
+  .hero-text h1 .word-line-2{transform:translate3d(var(--word-x2,0px),0,0)}
+  #templates{overflow:hidden}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var tpl=document.getElementById('templates'); if(!tpl)return;
+  var target=0,current=0;
+  function measure(){target=Math.min(1,Math.max(0,scrollY/Math.max(1,innerHeight)));}
+  addEventListener('scroll',measure,{passive:true});
+  addEventListener('resize',measure,{passive:true});
+  measure(); current=target;
+  (function loop(){
+    /* damped follow = Sybiosme slight scroll constraint feel */
+    current+=(target-current)*0.085;
+    if(Math.abs(target-current)<0.0005)current=target;
+    var w=innerWidth;
+    tpl.style.setProperty('--word-x1',(-current*w*0.22)+'px');
+    tpl.style.setProperty('--word-x2',(current*w*0.16)+'px');
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
 </body>
 </html>
