@@ -1369,7 +1369,7 @@
       const mouse = { x: 0, y: 0, over: false }, drag = { on: false, sx: 0, st: 0, lx: 0, lt: 0, vel: 0, moved: 0 };
       let visible = true, activeIdx = 0, hitCards = [], entryTween = null;
 
-      const metrics = () => { const W = (window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, gap = 0.032 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
+      const metrics = () => { const W = Math.min((window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, 1.6 * 0.84 * sz.h), gap = 0.032 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
       const hitAt = (x, y) => hitCards.find(c => Math.abs(x - c.x) < c.hw && Math.abs(y - c.y) < c.hh);
       const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - r.width / 2) * sz.dpr, y: (r.height / 2 - (e.clientY - r.top)) * sz.dpr }; };
 
@@ -1582,5 +1582,44 @@
       window.scrollTo({top:window.innerHeight,behavior:reduced?'auto':'smooth'});});}
   })();
   </script>
+
+<style id="paras-motion-fix">
+  /* carousel only: NiceCrate curved tiles need breathing room under nav, never cropped */
+  .templates-stage{padding-top:16px!important;flex:0 0 auto!important}#templates{justify-content:space-between}.hero-text{margin-top:0!important}
+  .templates-canvas{height:min(37dvh,340px)!important}.templates-fallback{height:min(37dvh,340px)!important;aspect-ratio:auto!important;padding:8px 6vw!important;box-sizing:border-box}.templates-fallback-card{height:100%!important;border-radius:20px!important}
+  @media(max-height:780px){.templates-canvas,.templates-fallback{height:min(27dvh,230px)!important}.hero-text h1{font-size:clamp(1.9rem,4vw,3rem)!important}.templates-meta{padding-top:.35rem!important;padding-bottom:.45rem!important}}
+  @media(max-width:639px){.templates-stage{padding-top:12px!important}.templates-canvas,.templates-fallback{height:min(42dvh,360px)!important}.hero-text h1{font-size:2.55rem!important}.scroll-cue{display:none!important}.templates-meta{display:none!important}}
+  /* mouse motion: Sybiosme specular light follows cursor (React Bits SpotlightCard idea) */
+  #templates::before{-webkit-mask-image:radial-gradient(75% 90% at var(--mx,72%) var(--my,18%),#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);mask-image:radial-gradient(75% 90% at var(--mx,72%) var(--my,18%),#000 0%,rgba(0,0,0,.55) 45%,transparent 78%)}
+  .spec{transform:rotate(38deg) translate3d(var(--sx,0px),var(--sy,0px),0)}
+  .hero-text{transform:translate3d(0,var(--scroll-y,0px),0);will-change:transform}
+  .spec-arc{transform:rotate(-24deg) translate3d(var(--ax,0px),var(--ay,0px),0)}
+</style>
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tpl=document.getElementById('templates');
+  /* Sybiosme scroll technique: Lenis smooth-scroll (lerp damping = slight constraint) */
+  if(!reduced && window.Lenis){
+    var lenis=new Lenis({lerp:0.075,wheelMultiplier:0.9,smoothWheel:true});
+    function raf(t){lenis.raf(t);requestAnimationFrame(raf);} requestAnimationFrame(raf);
+    var btn=document.getElementById('exploreBtn');
+    if(btn)btn.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();lenis.scrollTo(window.innerHeight,{duration:1.4});},true);
+  }
+  if(reduced||!tpl)return;
+  var tx=.72,ty=.18,cx=.72,cy=.18;
+  addEventListener('pointermove',function(e){tx=e.clientX/innerWidth;ty=e.clientY/innerHeight;},{passive:true});
+  (function loop(){
+    cx+=(tx-cx)*.06; cy+=(ty-cy)*.06;
+    tpl.style.setProperty('--mx',(cx*100)+'%'); tpl.style.setProperty('--my',(cy*100)+'%');
+    tpl.style.setProperty('--sx',((cx-.5)*70)+'px'); tpl.style.setProperty('--sy',((cy-.5)*40)+'px');
+    tpl.style.setProperty('--ax',((cx-.5)*-26)+'px'); tpl.style.setProperty('--ay',((cy-.5)*-18)+'px');
+    /* scroll motion: headline/spec parallax as hero sheet lifts (Sybiosme giant-word drift) */
+    var p=Math.min(1,Math.max(0,scrollY/innerHeight));
+    tpl.style.setProperty('--scroll-y',(-p*46)+'px');
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
 </body>
 </html>
