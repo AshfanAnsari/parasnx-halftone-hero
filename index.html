@@ -1068,8 +1068,6 @@
     </div>
   </section>
   <div class="hero-sheet" id="heroSheet">
-    <div class="fluid-wrap" data-fluid-palette="light" data-fluid-sticky="true" aria-hidden="true">
-    </div>
     <header class="pnav">
   <div class="brand"><img src="logo.svg" alt="Paras NX logo">PARAS NX</div>
   <nav><span>Collections</span><span>Bridal</span><span>Temple</span><span>Bestsellers</span><span>Visit Us</span></nav>
@@ -1742,15 +1740,10 @@
      point/grab, Drag label on carousel). No white spotlight/highlight. */
 </style>
 
-<style id="paras-nicecrate-fluid">
-  /* NiceCrate clone background copied verbatim (user approved): fluid-wake
-     WebGL golden fluid on pure white Apple background. Dots dropped. */
+<style id="paras-pure-white">
+  /* Pure white Apple background. Golden fluid and dots removed. */
   :root{--background:#ffffff}
   body{background:#ffffff}
-  .fluid-wrap{pointer-events:none;position:absolute;inset:0;z-index:0}
-  .fluid-canvas-sticky{position:sticky;top:0;display:block;height:100lvh;width:100%}
-  .fluid-canvas-abs{position:absolute;inset:0;display:block;width:100%;height:100%}
-  .fluid-dots{display:none!important}
   .hero-sheet{background:#ffffff;border-bottom:1px solid rgba(0,0,0,.18)}
   .pnav{position:relative;z-index:3;background:transparent;border-bottom:1px solid rgba(0,0,0,.16)}
   .pnav .brand{color:#111}
@@ -1774,169 +1767,6 @@
   .hero-aside div{border-bottom:1px solid rgba(0,0,0,.18)}
   .hero-aside span{color:rgba(0,0,0,.55)}
 </style>
-<script>
-(function(){
-  var REDUCED_MOTION=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var HAS_FINE_POINTER=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    function initFluidField(container) {
-      const isDark = container.dataset.fluidPalette === "dark";
-      const isSticky = container.dataset.fluidSticky === "true";
-      const palette = isDark
-        ? { light: [0.125, 0.125, 0.125], shade: [0.035, 0.035, 0.035] }
-        : { light: [1, 1, 1], shade: [0.96, 0.84, 0.55] };
-
-      const canvas = document.createElement("canvas");
-      canvas.className = isSticky ? "fluid-canvas-sticky" : "fluid-canvas-abs";
-      container.prepend(canvas);
-
-      const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false });
-      if (!gl || !gl.getExtension("EXT_color_buffer_float")) { canvas.remove(); return; }
-
-      const vsSrc = `precision highp float; attribute vec2 aPosition; varying vec2 vUv,vL,vR,vT,vB; uniform vec2 texelSize;
-        void main(){ vUv=aPosition*0.5+0.5; vL=vUv-vec2(texelSize.x,0.0); vR=vUv+vec2(texelSize.x,0.0); vT=vUv+vec2(0.0,texelSize.y); vB=vUv-vec2(0.0,texelSize.y); gl_Position=vec4(aPosition,0.0,1.0); }`;
-      const P = `precision highp float; precision highp sampler2D; varying vec2 vUv,vL,vR,vT,vB;`;
-      const prog = (fs) => {
-        const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
-        const p = gl.createProgram();
-        gl.attachShader(p, sh(gl.VERTEX_SHADER, vsSrc));
-        gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
-        gl.bindAttribLocation(p, 0, "aPosition");
-        gl.linkProgram(p);
-        const u = {};
-        const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-        for (let i = 0; i < n; i++) { const k = gl.getActiveUniform(p, i).name; u[k] = gl.getUniformLocation(p, k); }
-        return { p, u, use: () => gl.useProgram(p) };
-      };
-      const fbo = (w, h) => {
-        gl.activeTexture(gl.TEXTURE0);
-        const tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
-        const fb = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
-        return { tex, fbo: fb, w, h, attach: (slot) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, tex); return slot; } };
-      };
-      const dbl = (w, h) => { const o = { read: fbo(w, h), write: fbo(w, h), w, h, swap() { [o.read, o.write] = [o.write, o.read]; } }; return o; };
-
-      const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,-1,1,1,1,1,-1]), gl.STATIC_DRAW);
-      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0,1,2,0,2,3]), gl.STATIC_DRAW);
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(0);
-
-      const pSplat = prog(`${P} uniform sampler2D uTarget; uniform float aspectRatio; uniform vec3 color; uniform vec2 point; uniform float radius; void main(){ vec2 p=vUv-point; p.x*=aspectRatio; gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+exp(-dot(p,p)/radius)*color,1.0); }`);
-      const pAdv = prog(`${P} uniform sampler2D uVelocity,uSource; uniform vec2 texelSize; uniform float dt,dissipation; void main(){ gl_FragColor=texture2D(uSource,vUv-dt*texture2D(uVelocity,vUv).xy*texelSize)/(1.0+dissipation*dt); }`);
-      const pCurl = prog(`${P} uniform sampler2D uVelocity; void main(){ gl_FragColor=vec4(0.5*(texture2D(uVelocity,vR).y-texture2D(uVelocity,vL).y-texture2D(uVelocity,vT).x+texture2D(uVelocity,vB).x),0.0,0.0,1.0); }`);
-      const pVort = prog(`${P} uniform sampler2D uVelocity,uCurl; uniform float curl,dt; void main(){ float L=texture2D(uCurl,vL).x,R=texture2D(uCurl,vR).x,T=texture2D(uCurl,vT).x,B=texture2D(uCurl,vB).x,C=texture2D(uCurl,vUv).x; vec2 f=0.5*vec2(abs(T)-abs(B),abs(R)-abs(L)); f/=length(f)+0.0001; f*=curl*C; f.y*=-1.0; gl_FragColor=vec4(clamp(texture2D(uVelocity,vUv).xy+f*dt,-1000.0,1000.0),0.0,1.0); }`);
-      const pDiv = prog(`${P} uniform sampler2D uVelocity; void main(){ float L=texture2D(uVelocity,vL).x,R=texture2D(uVelocity,vR).x,T=texture2D(uVelocity,vT).y,B=texture2D(uVelocity,vB).y; vec2 C=texture2D(uVelocity,vUv).xy; if(vL.x<0.0)L=-C.x; if(vR.x>1.0)R=-C.x; if(vT.y>1.0)T=-C.y; if(vB.y<0.0)B=-C.y; gl_FragColor=vec4(0.5*(R-L+T-B),0.0,0.0,1.0); }`);
-      const pClr = prog(`${P} uniform sampler2D uTexture; uniform float value; void main(){ gl_FragColor=value*texture2D(uTexture,vUv); }`);
-      const pPres = prog(`${P} uniform sampler2D uPressure,uDivergence; void main(){ gl_FragColor=vec4((texture2D(uPressure,vL).x+texture2D(uPressure,vR).x+texture2D(uPressure,vB).x+texture2D(uPressure,vT).x-texture2D(uDivergence,vUv).x)*0.25,0.0,0.0,1.0); }`);
-      const pGrad = prog(`${P} uniform sampler2D uPressure,uVelocity; void main(){ gl_FragColor=vec4(texture2D(uVelocity,vUv).xy-vec2(texture2D(uPressure,vR).x-texture2D(uPressure,vL).x,texture2D(uPressure,vT).x-texture2D(uPressure,vB).x),0.0,1.0); }`);
-      const pDisp = prog(`${P} uniform sampler2D uVelocity; uniform vec2 uView,uOffset,uLook,uTile; uniform float uScale,uTime,uTravel,uWake,uWakeMax; uniform vec3 uLight,uShade;
-        mat2 turn(float a){ return mat2(cos(a),sin(a),-sin(a),cos(a)); }
-        vec2 wander(float i,float t){ float a=i*0.37,b=0.6+fract(i/3.0)*0.9,c=0.8+fract((i+1.0)/4.0); return 0.5+0.5*vec2(sin(t*b+a),cos(t*c+a*1.5)); }
-        float weight(vec2 d){ return 1.0/(pow(length(d),3.5)+0.001); }
-        void main(){
-          vec2 frag=gl_FragCoord.xy*uScale+uOffset; vec2 view=frag/uView; vec2 p=(view-0.5)*uView/min(uView.x,uView.y);
-          vec2 o=8.0/uView;
-          vec2 drift=(texture2D(uVelocity,view).xy*2.0+texture2D(uVelocity,view+vec2(o.x,0.0)).xy+texture2D(uVelocity,view-vec2(o.x,0.0)).xy+texture2D(uVelocity,view+vec2(0.0,o.y)).xy+texture2D(uVelocity,view-vec2(0.0,o.y)).xy)/6.0*uWake;
-          float m=length(drift); if(m>uWakeMax)drift*=uWakeMax/m; p-=drift;
-          mat2 r=turn(uTile.x); vec2 lens=r*p+0.5; vec2 obj=r*(p-vec2(0.0,uTravel))+0.5; float t=0.5*uTime;
-          float radius=smoothstep(0.0,1.0,length(lens-0.5)); float centre=1.0-radius; vec2 warp=lens;
-          for(float i=1.0;i<=2.0;i++){ warp.x+=uLook.x*centre/i*sin(t+i*0.4*smoothstep(0.0,1.0,warp.y))*cos(0.2*t+i*2.4*smoothstep(0.0,1.0,warp.y)); warp.y+=uLook.x*centre/i*cos(t+i*2.0*smoothstep(0.0,1.0,warp.x)); }
-          vec2 uv=obj+warp-lens; vec2 eye=0.5+obj-lens; vec2 q=turn(-3.0*uLook.y*radius)*(uv-eye)+eye;
-          vec3 col=vec3(0.0); float tot=0.0;
-          for(int k=0;k<2;k++){ float fk=float(k); vec3 tone=k==0?uLight:uShade; vec2 d=q-wander(fk,t); float n=floor(d.x/uTile.y); float w0=weight(d-vec2(n*uTile.y,0.0)); float w1=weight(d-vec2((n+1.0)*uTile.y,0.0)); col+=tone*(w0+w1); tot+=w0+w1; }
-          gl_FragColor=vec4(col/max(tot,0.0001),1.0);
-        }`);
-
-      const blit = (target) => {
-        if (target) { gl.viewport(0, 0, target.w, target.h); gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo); }
-        else { gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
-        gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
-      };
-
-      let vel, pres, divFbo, curlFbo, sz = { w: 0, h: 0 };
-      const ensureSize = (w, h) => {
-        if (w === sz.w && h === sz.h) return;
-        sz = { w, h };
-        const ar = w / h, n = Math.round(64 * (ar < 1 ? 1 / ar : ar));
-        const [fw, fh] = ar > 1 ? [n, 64] : [64, n];
-        vel = dbl(fw, fh); pres = dbl(fw, fh); divFbo = fbo(fw, fh); curlFbo = fbo(fw, fh);
-      };
-
-      let splats = [], prevMouse = null, lastMove = -Infinity, active = false, raf = 0, lastT = performance.now(), lastDraw = 0;
-      const draw = (now) => {
-        const vw = window.innerWidth, vh = window.innerHeight;
-        const cw = Math.max(1, Math.round(0.33 * canvas.clientWidth)), ch = Math.max(1, Math.round(0.33 * canvas.clientHeight));
-        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-        ensureSize(vw, vh);
-        const dt = Math.min((now - lastT) / 1000, 1 / 30); lastT = now;
-        if (now - lastMove < 3500) {
-          for (const sp of splats.splice(0)) {
-            const ar = vw / vh;
-            pSplat.use(); gl.uniform1f(pSplat.u.aspectRatio, ar); gl.uniform2f(pSplat.u.point, sp.x / vw, 1 - sp.y / vh);
-            gl.uniform1f(pSplat.u.radius, 0.02 * (ar > 1 ? ar : 1)); gl.uniform1i(pSplat.u.uTarget, vel.read.attach(0));
-            gl.uniform3f(pSplat.u.color, 1400 * sp.dx / vw, 1400 * -sp.dy / vh, 0); blit(vel.write); vel.swap();
-          }
-          const tx = 1 / vel.w, ty = 1 / vel.h;
-          pCurl.use(); gl.uniform2f(pCurl.u.texelSize, tx, ty); gl.uniform1i(pCurl.u.uVelocity, vel.read.attach(0)); blit(curlFbo);
-          pVort.use(); gl.uniform2f(pVort.u.texelSize, tx, ty); gl.uniform1i(pVort.u.uVelocity, vel.read.attach(0)); gl.uniform1i(pVort.u.uCurl, curlFbo.attach(1)); gl.uniform1f(pVort.u.curl, 2); gl.uniform1f(pVort.u.dt, dt); blit(vel.write); vel.swap();
-          pDiv.use(); gl.uniform2f(pDiv.u.texelSize, tx, ty); gl.uniform1i(pDiv.u.uVelocity, vel.read.attach(0)); blit(divFbo);
-          pClr.use(); gl.uniform1i(pClr.u.uTexture, pres.read.attach(0)); gl.uniform1f(pClr.u.value, 0.8); blit(pres.write); pres.swap();
-          pPres.use(); gl.uniform2f(pPres.u.texelSize, tx, ty); gl.uniform1i(pPres.u.uDivergence, divFbo.attach(0));
-          for (let i = 0; i < 8; i++) { gl.uniform1i(pPres.u.uPressure, pres.read.attach(1)); blit(pres.write); pres.swap(); }
-          pGrad.use(); gl.uniform2f(pGrad.u.texelSize, tx, ty); gl.uniform1i(pGrad.u.uPressure, pres.read.attach(0)); gl.uniform1i(pGrad.u.uVelocity, vel.read.attach(1)); blit(vel.write); vel.swap();
-          pAdv.use(); gl.uniform2f(pAdv.u.texelSize, tx, ty); gl.uniform1f(pAdv.u.dt, dt); gl.uniform1i(pAdv.u.uVelocity, vel.read.attach(0)); gl.uniform1i(pAdv.u.uSource, vel.read.attach(0)); gl.uniform1f(pAdv.u.dissipation, 0.8); blit(vel.write); vel.swap();
-        }
-        const rect = canvas.getBoundingClientRect();
-        pDisp.use();
-        gl.uniform1i(pDisp.u.uVelocity, vel.read.attach(0));
-        gl.uniform2f(pDisp.u.uView, 0.33 * vw, 0.33 * vh);
-        gl.uniform2f(pDisp.u.uOffset, 0.33 * rect.left, (vh - rect.bottom) * 0.33);
-        gl.uniform1f(pDisp.u.uScale, canvas.clientWidth ? rect.width / canvas.clientWidth : 1);
-        gl.uniform1f(pDisp.u.uTime, REDUCED_MOTION ? 0 : (now / 1000) * 1.3);
-        gl.uniform1f(pDisp.u.uTravel, (window.scrollY / vh) * 0.12);
-        gl.uniform1f(pDisp.u.uWake, 0.5 / vel.w);
-        gl.uniform1f(pDisp.u.uWakeMax, 0.16);
-        gl.uniform3f(pDisp.u.uLight, ...palette.light);
-        gl.uniform3f(pDisp.u.uShade, ...palette.shade);
-        gl.uniform2f(pDisp.u.uLook, 0.4, 0.6);
-        gl.uniform2f(pDisp.u.uTile, 90 * Math.PI / 180, 1.5);
-        blit(null);
-      };
-
-      const loop = (t) => {
-        if (t - lastMove < 3500 || t - lastDraw > 33) { draw(t); lastDraw = t; }
-        raf = active && !REDUCED_MOTION ? requestAnimationFrame(loop) : 0;
-      };
-      const io = new IntersectionObserver(([ent]) => {
-        active = ent.isIntersecting && document.visibilityState === "visible";
-        if (active && !raf) raf = requestAnimationFrame(loop);
-        if (REDUCED_MOTION && ent.isIntersecting) draw(performance.now());
-      });
-      io.observe(container);
-      if (HAS_FINE_POINTER && !REDUCED_MOTION) {
-        window.addEventListener("pointermove", (e) => {
-          if (e.pointerType !== "mouse") return;
-          if (prevMouse) splats.push({ x: e.clientX, y: e.clientY, dx: e.clientX - prevMouse.x, dy: e.clientY - prevMouse.y });
-          prevMouse = { x: e.clientX, y: e.clientY };
-          lastMove = performance.now();
-        }, { passive: true });
-      }
-      draw(performance.now());
-    }
-    document.querySelectorAll(".fluid-wrap").forEach(initFluidField);
-  window.__nicecrateFluid={wraps:document.querySelectorAll(".fluid-wrap").length,
-    canvases:document.querySelectorAll(".fluid-wrap canvas").length};
-})();
-</script>
 <style id="paras-tiles-larger">
   /* Empty right fix: tiles were height-capped on short screens (canvas
      222px at 1365x660 -> 299px tiles, right third empty). Give the
