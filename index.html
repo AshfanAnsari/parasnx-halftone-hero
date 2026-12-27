@@ -1628,9 +1628,23 @@
     function update(){
       ticking=false;
       var vh=window.innerHeight||1,p=Math.min(1,Math.max(0,window.scrollY/vh));
-      if(panel){panel.style.transform='none';} /* Reza connected: categories stay full-bleed, hero sheet alone slides */
+      /* Buttermax cover: hero reveals categories (p), dwell, then bestsellers
+         sheet covers categories (q) while panel drifts up only a little */
+      var q=Math.min(1,Math.max(0,(window.scrollY-vh*1.7)/vh));
+      if(panel){
+        if(reduced){panel.style.transform='none';panel.style.filter='none';}
+        else{
+          var entryY=(1-p)*44, entryS=.965+p*.035;
+          var coverY=-q*64, coverS=1-q*.045; /* pinned behind sheet, drifts up only a little */
+          panel.style.transform='translate3d(0,'+(entryY+coverY)+'px,0) scale('+(entryS*coverS)+')';
+          panel.style.filter='brightness('+(1-q*.22)+')';
+        }
+        panel.style.setProperty('--cat-p',p.toFixed(3));
+        panel.style.setProperty('--cover-q',q.toFixed(3));
+      }
+      if(wrap){wrap.style.setProperty('--silk-y',((p*.5+q)*100).toFixed(1)+'%');}
       if(cue){cue.style.opacity=String(Math.max(0,1-p*3));}
-      if(wrap){wrap.inert=p<0.9;}
+      if(wrap){wrap.inert=p<0.9||q>0.55;}
       if(sheet){sheet.inert=p>0.9;}
     }
     function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
@@ -1843,6 +1857,39 @@
     .hero-text .btns{margin-top:.55rem}
     .hero-text .b1,.hero-text .b2{min-height:42px;padding:.55rem 1.2rem}
     .hero-aside div{padding:.32rem 0}
+  }
+</style>
+
+<style id="paras-cat-cover-depth">
+  /* Buttermax cover + golden-silk depth room for categories.
+     Stage 370svh: 0-100 hero slides up revealing categories,
+     100-170 categories dwell (silk/tiles parallax, not static),
+     170-270 bestsellers sheet (top at 270svh via -100svh margin) rises
+     and COVERS the pinned categories; panel drifts up a little, scales, dims. */
+  .reveal-stage{height:370svh;background:#fff}
+  .cat-wrap{height:100svh;place-items:center;overflow:hidden;
+    background:#8a5a08 url("gold-silk.jpg") center var(--silk-y,0%)/cover no-repeat}
+  .cat-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(58,34,0,.38),rgba(58,34,0,0) 26%,rgba(58,34,0,0) 72%,rgba(58,34,0,.42)),
+               radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(43,24,0,.45))}
+  .cat-panel{position:relative;z-index:1;width:calc(100vw - clamp(28px,6vw,96px));
+    height:calc(100svh - clamp(36px,7svh,72px));border-radius:18px;overflow:hidden;
+    border:1px solid rgba(255,240,200,.55);
+    box-shadow:0 50px 110px rgba(43,24,0,.55),0 14px 34px rgba(43,24,0,.4),inset 0 1px 0 #fff;
+    will-change:transform,filter;transform-origin:50% 60%}
+  .cat-head{transform:translate3d(0,calc((1 - var(--cat-p,1)) * 18px),0)}
+  .cat-tile img{transform:translate3d(0,calc((var(--cat-p,1) - .5) * -16px),0) scale(1.09)}
+  .cat-tile:hover img{transform:translate3d(0,calc((var(--cat-p,1) - .5) * -16px),0) scale(1.13)}
+  /* lower sheet covers upper section, Buttermax-style */
+  .best{position:relative;z-index:5;margin-top:-100svh;background:#fff;
+    border-radius:26px 26px 0 0;border-top:none;
+    box-shadow:0 -34px 80px rgba(43,24,0,.38),0 -2px 0 rgba(255,240,200,.6)}
+  @media(max-width:639px){
+    .cat-panel{width:calc(100vw - 20px);height:calc(100svh - 28px);border-radius:14px}
+    .best{border-radius:18px 18px 0 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .cat-head,.cat-tile img{transform:none}
   }
 </style>
 </body>
