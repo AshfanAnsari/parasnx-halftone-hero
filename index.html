@@ -971,6 +971,82 @@
   }
   @media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}.cat-tile{transition:none}}
 </style>
+
+<style id="paras-reza-connected-sharp">
+  /* REZA lesson: everything connected + sharp — edge-to-edge, square corners,
+     hairline-joined grid, no floating cards, no shadows, no gaps between tiles. */
+  :root{--edge:clamp(16px,3vw,42px);--hair:1px solid rgba(46,32,19,.22);--hair-w:1px solid rgba(255,255,255,.38)}
+  .hero-sheet{border-radius:0;box-shadow:none;border-bottom:1px solid #4a1020;background:#faf3e6}
+  .pnav{max-width:none;margin:0;height:52px;padding:0 0 0 var(--edge);gap:0;border-bottom:var(--hair);background:#faf3e6}
+  .pnav nav{gap:0;align-self:stretch;align-items:stretch}
+  .pnav nav span{display:flex;align-items:center;padding:0 1.15rem;border-left:var(--hair)}
+  .pnav .cta{align-self:stretch;display:flex;align-items:center;padding:0 1.5rem;border-radius:0;border-left:var(--hair)}
+  #templates{max-width:none;margin:0;height:calc(100dvh - 52px);min-height:0}
+  .templates-stage{padding-top:0;min-height:0;flex:0 1 auto}
+  .templates-canvas{height:min(39dvh,356px)!important}
+  .templates-meta{padding:.55rem var(--edge) .7rem!important;border-bottom:var(--hair-w)}
+  .templates-tag{border-radius:0!important}
+  .hero-text{max-width:none;flex:0 0 auto;padding:.85rem var(--edge) calc(1.05rem + env(safe-area-inset-bottom))}
+  .hero-text h1{font-size:clamp(2.1rem,6vw,5.4rem)}
+  .hero-text .badge{border-radius:0}
+  .hero-text h1 .pill{border-radius:0;padding:.01em .2em .09em}
+  .hero-text .btns{gap:0;margin-top:.8rem}
+  .hero-text .b1,.hero-text .b2{border-radius:0;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:.72rem 1.45rem;border:1px solid #4a1020}
+  .hero-text .b2{border-left:none}
+  .scroll-cue{right:0;bottom:0;border-radius:0;border-top:var(--hair);border-left:var(--hair);padding:.72rem 1rem;background:#faf3e6}
+  /* categories: one full-bleed sharp screen, tiles share hairlines, zero gap */
+  .cat-wrap{place-items:stretch}
+  .cat-panel{width:100%;height:100dvh;padding:0;border-radius:0;border:none;box-shadow:none;background:#fff;background-image:none;display:flex;flex-direction:column}
+  .cat-head{margin:0;padding:26px var(--edge) 20px;border-bottom:1px solid #d9d9de}
+  .cat-grid{flex:1;min-height:0;gap:0;grid-template-rows:repeat(2,minmax(0,1fr));border-bottom:1px solid #d9d9de}
+  .cat-tile{border-radius:0;padding:0;box-shadow:none;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#fff;border-right:1px solid #d9d9de;border-bottom:1px solid #d9d9de;transition:background .3s}
+  .cat-tile:nth-child(3n){border-right:none}
+  .cat-tile:nth-child(n+4){border-bottom:none}
+  .cat-tile:hover{transform:none;box-shadow:none;background:#faf6ec}
+  .cat-tile img{flex:1;min-height:0;height:auto;border-radius:0;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .cat-tile:hover img{transform:scale(1.04)}
+  .cat-tile h3{margin:0;padding:14px 18px 2px}
+  .cat-tile p{margin:0;padding:0 18px 6px}
+  .cat-tile .shop{margin:0;padding:0 18px 16px}
+  #template-modal>div{border-radius:0!important}
+  #template-modal img{border-radius:0!important}
+  #modal-close{border-radius:0!important}
+  .templates-fallback-card{border-radius:0}
+  /* bottom-edge clipping fix: short screens shrink canvas + headline first,
+     buttons always keep full height + safe bottom space inside the sheet */
+  @media(max-height:780px){
+    .templates-canvas{height:min(31dvh,270px)!important}
+    .hero-text{padding-top:.6rem;padding-bottom:calc(.85rem + env(safe-area-inset-bottom))}
+    .hero-text h1{font-size:clamp(1.9rem,4.4vw,3.3rem)}
+    .hero-text p{font-size:.88rem}
+    .cat-head{padding:18px var(--edge) 14px}
+    .cat-tile h3{padding-top:10px}
+    .cat-tile .shop{padding-bottom:11px}
+  }
+  @media(max-width:639px){
+    .pnav{padding-left:16px}
+    .pnav .cta{padding:0 1.1rem}
+    .templates-canvas{height:min(30dvh,258px)!important}
+    .templates-meta{padding:.45rem 16px .55rem!important}
+    .hero-text{padding:.7rem 16px calc(1rem + env(safe-area-inset-bottom))}
+    .hero-text h1{font-size:2.2rem}
+    .hero-text .btns{flex-direction:row;flex-wrap:nowrap;margin-top:.75rem}
+    .hero-text .btns a{flex:1;padding:.78rem .5rem;font-size:.84rem;white-space:nowrap}
+    .scroll-cue{top:calc(52px + 0px);right:0;bottom:auto;border-top:none}
+    .cat-panel{width:100%;padding:0;border-radius:0}
+    .cat-head{margin:0;padding:20px 16px 14px}
+    .cat-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:0}
+    .cat-tile{border-radius:0;padding:0;border-right:1px solid #d9d9de;border-bottom:1px solid #d9d9de}
+    .cat-tile:nth-child(3n){border-right:1px solid #d9d9de}
+    .cat-tile:nth-child(2n){border-right:none}
+    .cat-tile:nth-child(n+4){border-bottom:1px solid #d9d9de}
+    .cat-tile:nth-child(n+5){border-bottom:none}
+    .cat-tile img{height:auto;border-radius:0}
+    .cat-tile h3{margin:0;padding:10px 12px 1px}
+    .cat-tile p{margin:0;padding:0 12px 4px}
+    .cat-tile .shop{margin:0;padding:0 12px 12px}
+  }
+</style>
 </head>
 <body>
 <div class="reveal-stage">
@@ -1295,7 +1371,7 @@
       const mouse = { x: 0, y: 0, over: false }, drag = { on: false, sx: 0, st: 0, lx: 0, lt: 0, vel: 0, moved: 0 };
       let visible = true, activeIdx = 0, hitCards = [], entryTween = null;
 
-      const metrics = () => { const W = (window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, gap = 0.032 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
+      const metrics = () => { const W = (window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, gap = 0.012 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
       const hitAt = (x, y) => hitCards.find(c => Math.abs(x - c.x) < c.hw && Math.abs(y - c.y) < c.hh);
       const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - r.width / 2) * sz.dpr, y: (r.height / 2 - (e.clientY - r.top)) * sz.dpr }; };
 
@@ -1411,7 +1487,7 @@
         const kBase = 0.08 * W, pres = ready ? st.presence : 0;
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(u.uRes, sz.w, sz.h); gl.uniform2f(u.uHalf, W / 2, H / 2);
-        gl.uniform1f(u.uRadius, 0.04 * W); gl.uniform1f(u.uK, kBase);
+        gl.uniform1f(u.uRadius, 0.006 * W); /* Reza sharp: near-square carousel tiles */ gl.uniform1f(u.uK, kBase);
         gl.uniform4f(u.uMouse, mouse.x, mouse.y, pres, 0.12 * W);
         gl.uniform1f(u.uReach, 0.5 * W); gl.uniform1f(u.uWobble, 0); gl.uniform1f(u.uTime, st.time); gl.uniform1f(u.uBlend, 14 * sz.dpr);
         gl.uniform1i(u.uCount, hitCards.length); gl.uniform1i(u.uLinkCount, linkCount);
@@ -1494,7 +1570,7 @@
     function update(){
       ticking=false;
       var vh=window.innerHeight||1,p=Math.min(1,Math.max(0,window.scrollY/vh));
-      if(!reduced&&panel){panel.style.transform='translateY('+((1-p)*26).toFixed(1)+'px) scale('+(0.965+0.035*p).toFixed(4)+')';}
+      if(panel){panel.style.transform='none';} /* Reza connected: categories stay full-bleed, hero sheet alone slides */
       if(cue){cue.style.opacity=String(Math.max(0,1-p*3));}
       if(wrap){wrap.inert=p<0.9;}
       if(sheet){sheet.inert=p>0.9;}
