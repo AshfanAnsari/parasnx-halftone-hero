@@ -985,7 +985,6 @@
   .templates-stage{padding-top:0;min-height:0;flex:0 1 auto}
   .templates-canvas{height:min(39dvh,356px)!important}
   .templates-meta{padding:.55rem var(--edge) .7rem!important;border-bottom:var(--hair-w)}
-  .templates-tag{border-radius:0!important}
   .hero-text{max-width:none;flex:0 0 auto;padding:.85rem var(--edge) calc(1.05rem + env(safe-area-inset-bottom))}
   .hero-text h1{font-size:clamp(2.1rem,6vw,5.4rem)}
   .hero-text .badge{border-radius:0}
@@ -1011,7 +1010,6 @@
   #template-modal>div{border-radius:0!important}
   #template-modal img{border-radius:0!important}
   #modal-close{border-radius:0!important}
-  .templates-fallback-card{border-radius:0}
   /* bottom-edge clipping fix: short screens shrink canvas + headline first,
      buttons always keep full height + safe bottom space inside the sheet */
   @media(max-height:780px){
@@ -1371,7 +1369,7 @@
       const mouse = { x: 0, y: 0, over: false }, drag = { on: false, sx: 0, st: 0, lx: 0, lt: 0, vel: 0, moved: 0 };
       let visible = true, activeIdx = 0, hitCards = [], entryTween = null;
 
-      const metrics = () => { const W = (window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, gap = 0.012 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
+      const metrics = () => { const W = (window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, gap = 0.032 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
       const hitAt = (x, y) => hitCards.find(c => Math.abs(x - c.x) < c.hw && Math.abs(y - c.y) < c.hh);
       const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - r.width / 2) * sz.dpr, y: (r.height / 2 - (e.clientY - r.top)) * sz.dpr }; };
 
@@ -1430,7 +1428,7 @@
         if (!visible) return;
         st.time += dt;
         const ready = st.entry >= 1;
-        if (!ready || drag.on || mouse.over || REDUCED_MOTION) st.idle = 0;
+        if (!ready || drag.on || REDUCED_MOTION) st.idle = 0; /* auto-advance periodically even while cursor rests over tiles */
         else { st.idle += dt; if (st.idle > 3.2) { st.idle = 0; st.target = Math.round(st.target) + 1; } }
 
         const oldPos = st.pos;
@@ -1487,7 +1485,7 @@
         const kBase = 0.08 * W, pres = ready ? st.presence : 0;
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(u.uRes, sz.w, sz.h); gl.uniform2f(u.uHalf, W / 2, H / 2);
-        gl.uniform1f(u.uRadius, 0.006 * W); /* Reza sharp: near-square carousel tiles */ gl.uniform1f(u.uK, kBase);
+        gl.uniform1f(u.uRadius, 0.04 * W); gl.uniform1f(u.uK, kBase);
         gl.uniform4f(u.uMouse, mouse.x, mouse.y, pres, 0.12 * W);
         gl.uniform1f(u.uReach, 0.5 * W); gl.uniform1f(u.uWobble, 0); gl.uniform1f(u.uTime, st.time); gl.uniform1f(u.uBlend, 14 * sz.dpr);
         gl.uniform1i(u.uCount, hitCards.length); gl.uniform1i(u.uLinkCount, linkCount);
