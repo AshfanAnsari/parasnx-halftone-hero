@@ -925,8 +925,75 @@
   @media(max-width:639px){.hero-text{padding:.4rem 1.3rem 1.4rem}.hero-text .badge{font-size:.6rem;letter-spacing:.05em;white-space:nowrap;padding:.35rem .7rem}.hero-text h1{font-size:2.2rem;line-height:1.08;margin:.7rem 0 .6rem}.hero-text p{font-size:.95rem}.hero-text .btns{flex-direction:column;gap:.6rem;margin-top:1rem}.hero-text .btns a{text-align:center;padding:.8rem 1.2rem}.templates-meta{padding-right:1.3rem}.templates-tags{display:none!important}.spec{opacity:.55}}
   #modal-tpl-price,#modal-tpl-compare{display:none}
 </style>
+
+<style id="paras-reveal">
+  /* Buttermax-style reveal: hero sheet slides up, Apple-style categories screen sits behind on white */
+  html{height:auto}
+  body{background:#fff;margin:0;overflow-x:clip;overflow-y:auto;height:auto}
+  .reveal-stage{position:relative;height:200dvh;background:#fff}
+  .cat-wrap{position:sticky;top:0;height:100dvh;z-index:1;display:grid;place-items:center;background:#fff;overflow:hidden}
+  .cat-panel{width:min(1180px,calc(100vw - 48px));box-sizing:border-box;padding:clamp(24px,4vw,44px);border-radius:32px;
+    background-color:#f5f5f7;background-image:radial-gradient(circle,#d6d6dc 1px,transparent 1.35px);background-size:22px 22px;
+    border:1px solid #e8e8ed;box-shadow:0 24px 70px rgba(0,0,0,.08);will-change:transform;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",Helvetica,Arial,sans-serif}
+  .cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:22px}
+  .cat-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.14em;color:#86868b;text-transform:uppercase;margin:0 0 6px}
+  .cat-head h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.05;font-weight:700;letter-spacing:-.022em;color:#1d1d1f;margin:0}
+  .cat-head h2 span{color:#86868b}
+  .cat-note{font-size:.85rem;color:#6e6e73;margin:0;white-space:nowrap;padding-bottom:.35rem}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .cat-tile{display:block;background:#fff;border-radius:22px;padding:14px 14px 16px;text-decoration:none;
+    box-shadow:0 4px 18px rgba(0,0,0,.05);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+  .cat-tile:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 16px 38px rgba(0,0,0,.11)}
+  .cat-tile img{width:100%;height:clamp(108px,18dvh,158px);object-fit:cover;border-radius:14px;display:block}
+  .cat-tile h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em;color:#1d1d1f;margin:14px 4px 2px}
+  .cat-tile p{font-size:.85rem;color:#6e6e73;margin:0 4px 8px}
+  .cat-tile .shop{font-size:.85rem;font-weight:500;color:#4a1020;margin:0 4px}
+  .hero-sheet{position:absolute;top:0;left:0;right:0;height:100dvh;z-index:3;background:#efe7da;
+    border-radius:0 0 28px 28px;overflow:hidden;box-shadow:0 30px 80px rgba(60,38,0,.28)}
+  .scroll-cue{position:absolute;right:2rem;bottom:1.4rem;z-index:4;display:flex;align-items:center;gap:.45rem;
+    font-family:"Inter Tight",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:#4a1020;background:rgba(255,255,255,.82);padding:.5rem .9rem;border-radius:999px;pointer-events:none}
+  .scroll-cue svg{animation:cue-bob 1.8s ease-in-out infinite}
+  @keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+  @media(max-height:760px){.cat-panel{padding:24px 28px}.cat-head{margin-bottom:14px}.cat-tile img{height:104px}.cat-tile h3{margin-top:10px}}
+  @media(max-width:639px){
+    .cat-panel{width:calc(100vw - 24px);padding:22px 16px;border-radius:26px}
+    .cat-head{margin-bottom:14px}.cat-note{display:none}
+    .cat-head h2{font-size:1.75rem}
+    .cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .cat-tile{border-radius:18px;padding:10px 10px 12px}
+    .cat-tile img{height:clamp(84px,13dvh,112px);border-radius:11px}
+    .cat-tile h3{font-size:.95rem;margin:10px 2px 1px}
+    .cat-tile p{font-size:.74rem;margin:0 2px 5px}
+    .cat-tile .shop{font-size:.76rem;margin:0 2px}
+    .scroll-cue{right:1rem;bottom:auto;top:calc(46px + .7rem)}
+  }
+  @media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}.cat-tile{transition:none}}
+</style>
 </head>
 <body>
+<div class="reveal-stage">
+  <section class="cat-wrap" id="categories" aria-label="Shop by category">
+    <div class="cat-panel" id="catPanel">
+      <div class="cat-head">
+        <div>
+          <p class="cat-eyebrow">Paras NX &times; Hi Gold</p>
+          <h2>Shop by category. <span>Find your shine.</span></h2>
+        </div>
+        <p class="cat-note">1 gram gold &middot; Begum Bazar, Hyderabad</p>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-tile" href="https://wa.me/919515232063?text=Hi%20Paras%20NX%2C%20I%20want%20to%20see%20Bridal%20Sets"><img src="p0.jpg" alt="Bridal Sets" loading="lazy"><h3>Bridal Sets</h3><p>Temple work · 1 gram gold</p><span class="shop">Shop &rsaquo;</span></a>
+        <a class="cat-tile" href="https://wa.me/919515232063?text=Hi%20Paras%20NX%2C%20I%20want%20to%20see%20Necklaces"><img src="p1.jpg" alt="Necklaces" loading="lazy"><h3>Necklaces</h3><p>Anti-tarnish finish</p><span class="shop">Shop &rsaquo;</span></a>
+        <a class="cat-tile" href="https://wa.me/919515232063?text=Hi%20Paras%20NX%2C%20I%20want%20to%20see%20Temple%20Classic"><img src="p2.jpg" alt="Temple Classic" loading="lazy"><h3>Temple Classic</h3><p>Heritage motifs</p><span class="shop">Shop &rsaquo;</span></a>
+        <a class="cat-tile" href="https://wa.me/919515232063?text=Hi%20Paras%20NX%2C%20I%20want%20to%20see%20Festive%20Ready"><img src="p3.jpg" alt="Festive Ready" loading="lazy"><h3>Festive Ready</h3><p>Stone work</p><span class="shop">Shop &rsaquo;</span></a>
+        <a class="cat-tile" href="https://wa.me/919515232063?text=Hi%20Paras%20NX%2C%20I%20want%20to%20see%20Earrings%20%26%20Jhumkas"><img src="p4.jpg" alt="Earrings &amp; Jhumkas" loading="lazy"><h3>Earrings &amp; Jhumkas</h3><p>Daily wear</p><span class="shop">Shop &rsaquo;</span></a>
+        <a class="cat-tile" href="https://wa.me/919515232063?text=Hi%20Paras%20NX%2C%20I%20want%20to%20see%20Kada%20%26%20Bangles"><img src="p5.jpg" alt="Kada &amp; Bangles" loading="lazy"><h3>Kada &amp; Bangles</h3><p>Stone rim</p><span class="shop">Shop &rsaquo;</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="hero-sheet" id="heroSheet">
     <header class="pnav">
   <div class="brand"><img src="logo.svg" alt="Paras NX logo">PARAS NX</div>
   <nav><span>Collections</span><span>Bridal</span><span>Temple</span><span>Bestsellers</span><span>Visit Us</span></nav>
@@ -946,9 +1013,12 @@
     <span class="badge">✦ 1 Gram Gold &amp; Imitation Fashion Jewellery</span>
     <h1>Adorn every <span class="pill">occasion</span><br>with <span class="accent">timeless jewellery.</span></h1>
     <p>Bridal sets, temple classics and festive pieces from Begum Bazar, Hyderabad — drag the tiles above, pick your look, order on WhatsApp.</p>
-    <div class="btns"><a class="b1" href="https://wa.me/919515232063">Order on WhatsApp</a><a class="b2" href="#templates">Explore Collection ▸</a></div>
+    <div class="btns"><a class="b1" href="https://wa.me/919515232063">Order on WhatsApp</a><a class="b2" href="#categories" id="exploreBtn">Explore Collection ▸</a></div>
   </div>
 </section>
+    <div class="scroll-cue" id="scrollCue">Scroll <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+  </div>
+</div>
   <div id="template-modal" role="dialog" aria-modal="true" aria-labelledby="modal-tpl-title">
     <div style="width:100%;max-width:44rem;border-radius:2rem;background:var(--foreground);color:var(--background);padding:1.5rem;border:1px solid rgba(239,239,237,0.15);box-shadow:0 25px 60px rgba(0,0,0,0.6);">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
@@ -1413,6 +1483,29 @@
         if (nextShape !== curShape) { curShape = nextShape; gsap.to(path, { morphSVG: SHAPES[nextShape], duration: 0.3, ease: "power3.inOut", overwrite: true }); }
       }, { passive: true });
     }
+  })();
+  </script>
+
+  <script>
+  (function(){
+    var panel=document.getElementById('catPanel'),sheet=document.getElementById('heroSheet'),
+        wrap=document.getElementById('categories'),cue=document.getElementById('scrollCue'),
+        reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
+    function update(){
+      ticking=false;
+      var vh=window.innerHeight||1,p=Math.min(1,Math.max(0,window.scrollY/vh));
+      if(!reduced&&panel){panel.style.transform='translateY('+((1-p)*26).toFixed(1)+'px) scale('+(0.965+0.035*p).toFixed(4)+')';}
+      if(cue){cue.style.opacity=String(Math.max(0,1-p*3));}
+      if(wrap){wrap.inert=p<0.9;}
+      if(sheet){sheet.inert=p>0.9;}
+    }
+    function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    update();
+    var btn=document.getElementById('exploreBtn');
+    if(btn){btn.addEventListener('click',function(e){e.preventDefault();
+      window.scrollTo({top:window.innerHeight,behavior:reduced?'auto':'smooth'});});}
   })();
   </script>
 </body>
