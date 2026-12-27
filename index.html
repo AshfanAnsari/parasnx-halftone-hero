@@ -906,15 +906,15 @@
   .spec-arc{position:absolute;z-index:1;pointer-events:none;left:16%;top:-6%;width:560px;height:560px;border-radius:50%;
     border:3px dotted rgba(255,255,255,.9);border-color:transparent rgba(255,255,255,.95) transparent transparent;transform:rotate(-24deg);filter:blur(.4px)}
   #templates::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(70% 80% at 88% 0%,rgba(255,250,235,.35),transparent 60%),linear-gradient(52deg,rgba(185,130,36,.18),transparent 55%)}
-  .templates-stage{position:relative;z-index:2;margin-top:0!important}
-  .templates-canvas{aspect-ratio:auto!important;height:min(36dvh,300px)!important}
-  @media(max-width:639px){.templates-canvas{height:min(44dvh,380px)!important}.spec{left:60%;height:170px}.spec-arc{width:320px;height:320px}}
+  .templates-stage{position:relative;z-index:2;margin-top:0!important;padding-top:1rem}
+  .templates-canvas{aspect-ratio:auto!important;height:min(42dvh,380px)!important}
+  @media(max-width:639px){.templates-canvas{height:min(32dvh,275px)!important}.spec{left:60%;height:170px}.spec-arc{width:320px;height:320px}}
   .templates-meta{margin-top:.2rem!important;align-items:flex-end!important;padding-right:2rem;padding-bottom:.35rem}
   #tpl-title{color:#543806;font-weight:700}
   .templates-tag{color:#5e3d08!important;border-color:rgba(94,61,8,.6)!important;background:rgba(255,250,235,.38);font-weight:600}
-  .hero-text{position:relative;z-index:2;padding:.5rem 2.6rem 1.1rem;margin-top:auto;max-width:900px;color:#faf3e6}
+  .hero-text{position:relative;z-index:2;padding:.5rem 2.6rem 1.75rem;margin-top:auto;max-width:980px;color:#faf3e6}
   .hero-text .badge{display:inline-block;background:rgba(90,58,4,.38);border:1px solid rgba(255,250,235,.65);color:#fff;padding:.3rem .8rem;border-radius:999px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
-  .hero-text h1{font-size:clamp(2.1rem,5.2vw,4.3rem);line-height:.98;font-weight:650;margin:.6rem 0 .5rem;letter-spacing:-.035em;color:#fff;text-shadow:0 1px 14px rgba(146,96,18,.35)}
+  .hero-text h1{font-size:clamp(2.1rem,5.6vw,4.7rem);line-height:.98;font-weight:650;margin:.6rem 0 .5rem;letter-spacing:-.035em;color:#fff;text-shadow:0 1px 14px rgba(146,96,18,.35)}
   .hero-text h1 .pill{display:inline-block;background:linear-gradient(100deg,#fffaf0,#f6e7c2);color:#6b4510;border-radius:999px;padding:0 .3em .07em;line-height:.94;vertical-align:baseline;transform:translateY(-.015em);font-size:.97em;box-shadow:0 8px 26px rgba(110,70,6,.3)}
   .hero-text h1 .accent{color:#fff}
   .hero-text h1 em{font-style:normal}
@@ -922,7 +922,7 @@
   .hero-text .btns{display:flex;gap:.7rem;margin-top:.8rem;flex-wrap:wrap}
   .hero-text .b1{background:#543806;color:#fffaf0;padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:600}
   .hero-text .b2{background:rgba(255,250,235,.45);color:#543806;padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;font-size:.85rem;border:1px solid rgba(255,250,235,.85);font-weight:600}
-  @media(max-width:639px){.hero-text{padding:.4rem 1.3rem .9rem}.hero-text h1{font-size:2.05rem;line-height:1.02}.templates-meta{padding-right:1.2rem}.templates-tags{display:none!important}.spec{opacity:.55}}
+  @media(max-width:639px){.hero-text{padding:.4rem 1.3rem 1.4rem}.hero-text .badge{font-size:.6rem;letter-spacing:.05em;white-space:nowrap;padding:.35rem .7rem}.hero-text h1{font-size:2.45rem;line-height:1.02;margin:.7rem 0 .6rem}.hero-text p{font-size:.95rem}.hero-text .btns{flex-direction:column;gap:.6rem;margin-top:1rem}.hero-text .btns a{text-align:center;padding:.8rem 1.2rem}.templates-meta{padding-right:1.3rem}.templates-tags{display:none!important}.spec{opacity:.55}}
   #modal-tpl-price,#modal-tpl-compare{display:none}
 </style>
 </head>
@@ -1225,7 +1225,7 @@
       const mouse = { x: 0, y: 0, over: false }, drag = { on: false, sx: 0, st: 0, lx: 0, lt: 0, vel: 0, moved: 0 };
       let visible = true, activeIdx = 0, hitCards = [], entryTween = null;
 
-      const metrics = () => { const W = (window.innerWidth < 640 ? 0.58 : 0.26) * sz.w, gap = 0.032 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
+      const metrics = () => { const W = (window.innerWidth < 640 ? 0.86 : 0.33) * sz.w, gap = 0.032 * sz.w; return { W, H: W / 1.6, restGap: gap, step: W + gap * (1 - 0.45 * st.squeeze) }; };
       const hitAt = (x, y) => hitCards.find(c => Math.abs(x - c.x) < c.hw && Math.abs(y - c.y) < c.hh);
       const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - r.width / 2) * sz.dpr, y: (r.height / 2 - (e.clientY - r.top)) * sz.dpr }; };
 
