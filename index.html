@@ -1953,6 +1953,13 @@
     .templates-meta>div{margin-top:0!important}
     .templates-tags{margin:0}
   }
+  /* ROOT FIX empty right: #templates is grid with implicit AUTO column and
+     old flex-era justify-content:space-between disables track stretch, so
+     column shrink-wrapped to hero-text max-content (~845px) on real Chrome
+     (headless masked it via canvas intrinsic-size feedback). Explicit 1fr. */
+  #templates{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  .templates-stage,.hero-text{width:100%;min-width:0;box-sizing:border-box}
+  .templates-canvas{width:100%}
   @media(min-width:640px) and (max-height:820px){
     .hero-text{padding-top:.5rem;padding-bottom:calc(.7rem + env(safe-area-inset-bottom))}
     .hero-text h1{font-size:clamp(1.9rem,min(4.2vw,6.4svh),3.2rem)!important;margin:.4rem 0 .3rem}
